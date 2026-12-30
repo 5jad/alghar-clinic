@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ملف المريض | نظام الغار</title>
+<link rel="icon" href="assets/molar.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript>هذه الصفحة تحتاج JavaScript.</noscript>
+<template id="view">
+<div dir="rtl" style="font-family: 'Readex Pro', Tahoma, sans-serif; color: #21162A; line-height: 1.6; font-size: 16px; background: #F1F2EA; min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch">
+<aside style="flex: 1 1 200px; background: #2A1A2E; color: #F1F2EA; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<a href="index.html" style="font-family: 'El Messiri', serif; font-weight: 600; font-size: 32px; line-height: 48px; color: #F1F2EA; text-decoration: none; padding: 0 16px">الغار</a>
+<nav aria-label="أقسام النظام" style="display: flex; flex-direction: column; gap: 8px"><a href="desk.html" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 8px; text-decoration: none; color: #F1F2EA; background: transparent; font-weight: 400"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>الاستقبال</a><a href="patient.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 8px; text-decoration: none; color: #1C1020; background: #C7C98B; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-7 8-7s7 2 8 7"></path></svg>ملف المريض</a><a href="finance.html" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 8px; text-decoration: none; color: #F1F2EA; background: transparent; font-weight: 400"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18v12H3zM3 11h18M16 15h2"></path></svg>الحسابات</a></nav>
+<p style="margin: 0; padding: 0 16px; font-size: 14px; color: #DDD3E0">بيانات تجريبية للعرض فقط</p>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px"><div><h1 style="margin: 0; font-family: 'El Messiri', serif; font-weight: 600; font-size: 40px; line-height: 1.3">مصطفى كريم</h1><p style="margin: 0; color: #5F5465">42 سنة، ملف رقم 0317، عند الطبيب الأول</p></div><a href="desk.html" style="font: inherit; font-weight: 500; color: #2A1A2E; background: #E3E5D6; border: 0; border-radius: 8px; height: 48px; padding: 0 24px; cursor: pointer; line-height: 48px; text-decoration: none">احجز المتابعة</a></header>
+<section aria-label="تنبيه طبي" style="background: #F6DEE0; border-radius: 8px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 4px 24px"><strong style="font-weight: 600">تنبيه قبل العلاج</strong><span>حساسية من البنسلين</span><span>سكري، آخر فحص تراكمي [القيمة والتاريخ]</span></section>
+<section aria-label="مخطط الأسنان" style="background: #FFFFFF; border-radius: 16px; padding: 24px; box-sizing: border-box; min-width: 0; display: flex; flex-wrap: wrap; gap: 24px 40px">
+<div style="flex: 999 1 560px; min-width: 0; overflow-x: auto"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-bottom: 16px"><h2 style="margin: 0; font-size: 20px; font-weight: 600">مخطط الأسنان</h2><div style="display: flex; flex-wrap: wrap; gap: 4px 16px"><span data-for="legend" data-as="g" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 4px; background: {{g.c}}; box-shadow: inset 0 0 0 1px #4B3E52; line-height: 20px; text-align: center; font-size: 14px; font-weight: 600; color: {{g.k}}">{{g.m}}</span>{{g.n}}</span></div></div>
+<div dir="ltr" style="min-width: 720px; display: flex; flex-direction: column; gap: 8px"><div data-for="rows" data-as="r" style="display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 0"><button data-for="r" data-as="t" type="button" aria-label="{{t.label}}" aria-pressed="{{t.on}}" data-on-click="t.pick" style="font: inherit; font-size: 14px; color: #21162A; border: 0; border-radius: 8px; padding: 8px 0; cursor: pointer; background: {{t.bg}}; display: flex; flex-direction: {{t.dir}}; align-items: center; gap: 4px"><svg width="38" height="58" viewBox="0 0 32 48" aria-hidden="true"><g transform="{{t.flip}}"><path d="{{t.d}}" fill="{{t.fill}}" stroke="{{t.stroke}}" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="{{t.dash}}"></path></g><text x="16" y="{{t.ty}}" text-anchor="middle" font-size="12" font-weight="600" fill="{{t.k}}">{{t.m}}</text></svg>{{t.n}}</button></div></div>
+<p style="margin: 8px 0 0; font-size: 14px; color: #5F5465">ترقيم FDI. يمين المريض على يسار الشاشة، كما يراه الطبيب.</p></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 600">السن {{cur}}</h3><button data-for="opts" data-as="o" type="button" aria-pressed="{{o.on}}" data-on-click="o.pick" style="font: inherit; height: 48px; border: 0; border-radius: 8px; padding: 0 16px; text-align: start; cursor: pointer; background: {{o.bg}}; color: {{o.fg}}">{{o.n}}</button></div>
+</section>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
+<div style="flex: 7 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<section style="background: #FFFFFF; border-radius: 16px; padding: 24px; box-sizing: border-box; min-width: 0"><h2 style="margin: 0 0 8px; font-size: 20px; font-weight: 600">خطة العلاج</h2><div role="region" aria-label="جدول خطة العلاج" tabindex="0" style="overflow-x: auto"><table class="t" style="width: 100%; min-width: 480px"><thead><tr><th scope="col" style="width: 12%">السن</th><th scope="col" style="width: 34%">العلاج</th><th scope="col" style="width: 28%">الحالة</th><th scope="col" style="width: 26%">الكلفة (د.ع)</th></tr></thead><tbody>
+<tr><th scope="row" style="font-weight: 600">25</th><td>حشوة تجميلية</td><td>أُنجزت 18 تشرين الثاني</td><td>75,000</td></tr>
+<tr><th scope="row" style="font-weight: 600">36</th><td>زرعة تيتانيوم</td><td>قيد الالتئام</td><td>1,250,000</td></tr>
+<tr><th scope="row" style="font-weight: 600">36</th><td>تاج على الزرعة</td><td>مخطط له في آذار</td><td>350,000</td></tr>
+</tbody><tfoot><tr><th scope="row">المجموع</th><td><br></td><td><br></td><td>1,675,000</td></tr></tfoot></table></div></section>
+<section style="background: #FFFFFF; border-radius: 16px; padding: 24px; box-sizing: border-box; min-width: 0"><h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600">الأشعة والصور</h2><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px"><div data-picture-slot="contain" style="width: 100%; aspect-ratio: 2 / 1; background: #1C1020; color: #F1F2EA; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px">بانوراما</div><div data-picture-slot="contain" style="width: 100%; aspect-ratio: 2 / 1; background: #1C1020; color: #F1F2EA; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px">أشعة السن 36</div></div></section>
+</div>
+<section aria-label="حساب المريض" style="flex: 5 1 360px; background: #FFFFFF; border-radius: 16px; padding: 24px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-size: 20px; font-weight: 600">حساب المريض</h2>
+<div><p style="margin: 0; color: #5F5465">المتبقي</p><p aria-live="polite" style="margin: 0; font-family: 'El Messiri', serif; font-weight: 600; font-size: 48px; line-height: 1.3">{{left}} <span style="font-size: 20px">د.ع</span></p></div>
+<div aria-hidden="true" style="height: 8px; border-radius: 4px; background: #E3E5D6; overflow: hidden"><div style="height: 8px; border-radius: 4px; background: #2A1A2E; width: {{pct}}"></div></div>
+<p style="margin: 0; color: #5F5465">دفع {{paid}} من 1,675,000</p>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px"><label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px">دفعة جديدة (د.ع)<input inputmode="numeric" value="{{amt}}" data-on-input="setAmt" aria-invalid="{{bad}}" style="font: inherit; color: #21162A; background: #FFFFFF; border: 1px solid #7F7487; border-radius: 8px; height: 48px; padding: 0 16px; width: 100%; box-sizing: border-box"></label><button type="button" data-on-click="pay" style="font: inherit; font-weight: 600; color: #21162A; background: #B9C75A; border: 0; border-radius: 8px; height: 48px; padding: 0 24px; cursor: pointer">سجّل الدفعة</button></div>
+<p data-if="bad" role="alert" style="margin: -8px 0 0; font-size: 14px; color: #8C2F3A">أدخل مبلغًا لا يتجاوز المتبقي.</p>
+<h3 style="margin: 8px 0 0; font-size: 16px; font-weight: 600">الأقساط القادمة</h3>
+<ul style="margin: 0; padding: 0; list-style: none"><li data-for="inst" data-as="i" style="display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid #E3E5D6"><span>{{i.d}}</span><span>{{i.a}}</span></li></ul>
+<h3 style="margin: 8px 0 0; font-size: 16px; font-weight: 600">الدفعات السابقة</h3>
+<ul style="margin: 0; padding: 0; list-style: none"><li data-for="pays" data-as="i" style="display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid #E3E5D6"><span>{{i.d}}</span><span>{{i.a}}</span></li></ul>
+</section></div>
+</main>
+</div>
+</template>
+<script src="assets/runtime.js"></script>
+<script>
+class Page extends Screen {
+  constructor() { super(); this.state = { cur: 36, T: { 36: 3, 25: 2, 46: 1, 17: 1, 18: 4, 48: 4, 14: 2 }, P: [['30 كانون الأول، نقدًا', 250000], ['2 كانون الأول، نقدًا', 400000], ['18 تشرين الثاني، نقدًا', 75000]], amt: '250000', bad: false }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o), fmt = (n) => n.toLocaleString('en-US');
+    const S = [['سليم', '#FFFFFF', '#21162A', ''], ['يحتاج علاجًا', '#F0B9BE', '#21162A', '!'], ['معالج', '#2A1A2E', '#FFFFFF', '✓'], ['زرعة', '#C7C98B', '#21162A', 'ز'], ['مفقود', '#F1F2EA', '#21162A', '×']];
+    const mol = 'M5 34 C3 46 13 47 16 43 C19 47 29 46 27 34 L25 24 L22 4 L18 21 L14 21 L10 4 L7 24 Z', pre = 'M8 34 C7 46 25 46 24 34 L22 23 L16 3 L10 23 Z', can = 'M9 32 L16 46 L23 32 L22 22 L16 1 L10 22 Z', inc = 'M9 45 L23 45 L22 24 L16 4 L10 24 Z';
+    const row = (a, up) => a.map((n) => { const k = n % 10, st = s.T[n] || 0; return { n, label: 'السن ' + n + '، ' + S[st][0], on: n === s.cur, pick: () => set({ cur: n }), bg: n === s.cur ? '#D3D8BE' : 'transparent', dir: up ? 'column' : 'column-reverse', flip: up ? 'translate(0 0)' : 'translate(0 48) scale(1 -1)', d: k > 5 ? mol : k > 3 ? pre : k === 3 ? can : inc, fill: S[st][1], stroke: st === 4 ? '#7F7487' : '#4B3E52', dash: st === 4 ? '3 3' : 'none', m: S[st][3], k: S[st][2], ty: up ? 38 : 18 }; });
+    const seq = (q) => [1,2,3,4,5,6,7,8].map((k) => q * 10 + k);
+    const paid = s.P.reduce((a, p) => a + p[1], 0), left = 1675000 - paid;
+    let rest = left; const inst = ['30 كانون الثاني', '28 شباط', '30 آذار', '30 نيسان'].map((d) => { const a = Math.min(250000, rest); rest -= a; return { d, a: fmt(a), v: a }; }).filter((i) => i.v > 0);
+    return {
+      rows: [row(seq(1).reverse().concat(seq(2)), true), row(seq(4).reverse().concat(seq(3)), false)],
+      legend: S.map((x) => ({ n: x[0], c: x[1], k: x[2], m: x[3] })), cur: s.cur,
+      opts: S.map((x, i) => { const on = (s.T[s.cur] || 0) === i; return { n: x[0], on, bg: on ? '#2A1A2E' : '#F1F2EA', fg: on ? '#F1F2EA' : '#21162A', pick: () => set({ T: { ...s.T, [s.cur]: i } }) }; }),
+      left: fmt(left), paid: fmt(paid), pct: (paid / 16750) + '%', amt: s.amt, bad: s.bad, setAmt: (e) => set({ amt: e.target.value, bad: false }),
+      pay: () => { const n = +s.amt.replace(/\D/g, ''); if (!n || n > left) return set({ bad: true }); set({ P: [['الآن، نقدًا', n]].concat(s.P), amt: '' }); },
+      inst, pays: s.P.map((p) => ({ d: p[0], a: fmt(p[1]) }))
+    };
+  }
+}
+Page.start();
+</script>
+</body>
+</html>

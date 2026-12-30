@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الحسابات | نظام الغار</title>
+<link rel="icon" href="assets/molar.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript>هذه الصفحة تحتاج JavaScript.</noscript>
+<template id="view">
+<div dir="rtl" style="font-family: 'Readex Pro', Tahoma, sans-serif; color: #21162A; line-height: 1.6; font-size: 16px; background: #F1F2EA; min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch">
+<aside style="flex: 1 1 200px; background: #2A1A2E; color: #F1F2EA; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<a href="index.html" style="font-family: 'El Messiri', serif; font-weight: 600; font-size: 32px; line-height: 48px; color: #F1F2EA; text-decoration: none; padding: 0 16px">الغار</a>
+<nav aria-label="أقسام النظام" style="display: flex; flex-direction: column; gap: 8px"><a href="desk.html" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 8px; text-decoration: none; color: #F1F2EA; background: transparent; font-weight: 400"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>الاستقبال</a><a href="patient.html" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 8px; text-decoration: none; color: #F1F2EA; background: transparent; font-weight: 400"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-7 8-7s7 2 8 7"></path></svg>ملف المريض</a><a href="finance.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 8px; text-decoration: none; color: #1C1020; background: #C7C98B; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18v12H3zM3 11h18M16 15h2"></path></svg>الحسابات</a></nav>
+<p style="margin: 0; padding: 0 16px; font-size: 14px; color: #DDD3E0">بيانات تجريبية للعرض فقط</p>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px"><div><h1 style="margin: 0; font-family: 'El Messiri', serif; font-weight: 600; font-size: 40px; line-height: 1.3">الحسابات</h1><p style="margin: 0; color: #5F5465">الأربعاء 30 كانون الأول 2026</p></div></header>
+<section aria-label="ملخص اليوم" style="background: #2A1A2E; color: #F1F2EA; border-radius: 16px; padding: 32px"><dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 24px 32px"><div style="flex: 1 1 200px"><dt style="color: #DDD3E0">دخل اليوم</dt><dd style="margin: 0; font-family: 'El Messiri', serif; font-weight: 600; font-size: 40px; line-height: 1.4">1,050,000</dd><dd style="margin: 0; font-size: 14px; color: #DDD3E0">600,000 نقدًا و450,000 إلكتروني</dd></div><div style="flex: 1 1 200px"><dt style="color: #DDD3E0">مصاريف اليوم</dt><dd style="margin: 0; font-family: 'El Messiri', serif; font-weight: 600; font-size: 40px; line-height: 1.4">90,000</dd><dd style="margin: 0; font-size: 14px; color: #DDD3E0">مواد 75,000 ونظافة 15,000</dd></div><div style="flex: 1 1 200px"><dt style="color: #DDD3E0">صافي العيادة</dt><dd style="margin: 0; font-family: 'El Messiri', serif; font-weight: 600; font-size: 40px; line-height: 1.4">{{net}}</dd><dd style="margin: 0; font-size: 14px; color: #DDD3E0">بعد المختبر وحصة الطبيب الثاني</dd></div><div style="flex: 1 1 200px"><dt style="color: #DDD3E0">باقي على المرضى</dt><dd style="margin: 0; font-family: 'El Messiri', serif; font-weight: 600; font-size: 40px; line-height: 1.4">3,400,000</dd><dd style="margin: 0; font-size: 14px; color: #DDD3E0">منها 450,000 متأخرة</dd></div></dl></section>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px">
+<section style="flex: 7 1 480px; background: #FFFFFF; border-radius: 16px; padding: 24px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column"><h2 style="margin: 0 0 8px; font-size: 20px; font-weight: 600">دخل آخر ستة أيام عمل</h2><p aria-live="polite" style="margin: 0 0 16px; color: #5F5465">{{read}}</p>
+<div style="flex: 1; display: flex; align-items: flex-end; gap: 8px; min-height: 280px; border-bottom: 1px solid #7F7487"><button data-for="bars" data-as="b" type="button" aria-label="{{b.label}}" data-on-mouseenter="b.show" data-on-focus="b.show" data-on-click="b.show" style="font: inherit; color: #21162A; flex: 1; min-width: 0; height: 280px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px"><span style="font-size: 14px">{{b.v}}</span><span style="width: 40px; max-width: 80%; height: {{b.h}}; background: {{b.c}}; border-radius: 4px 4px 0 0"></span></button></div>
+<div aria-hidden="true" style="display: flex; gap: 8px; padding-top: 8px"><span data-for="bars" data-as="b" style="flex: 1; min-width: 0; text-align: center; font-size: clamp(11px, 3vw, 14px); color: #5F5465">{{b.d}}</span></div></section>
+<section style="flex: 5 1 340px; background: #FFFFFF; border-radius: 16px; padding: 24px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-size: 20px; font-weight: 600">إغلاق الصندوق</h2>
+<div style="display: flex; justify-content: space-between; gap: 16px"><span>رصيد البداية</span><span dir="ltr">100,000</span></div><div style="display: flex; justify-content: space-between; gap: 16px"><span>نقد مستلم</span><span dir="ltr">+ 600,000</span></div><div style="display: flex; justify-content: space-between; gap: 16px"><span>مصاريف نقدية</span><span dir="ltr">− 90,000</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid #BFC4A8; padding-top: 12px"><strong style="font-weight: 600">المفروض في الصندوق</strong><span style="font-family: 'El Messiri', serif; font-weight: 600; font-size: 32px; line-height: 1.3">610,000</span></div>
+<label style="display: flex; flex-direction: column; gap: 4px">النقد الموجود فعلًا (د.ع)<input inputmode="numeric" value="{{cash}}" data-on-input="setCash" style="font: inherit; color: #21162A; background: #FFFFFF; border: 1px solid #7F7487; border-radius: 8px; height: 48px; padding: 0 16px; width: 100%; box-sizing: border-box"></label>
+<p aria-live="polite" style="margin: 0; border-radius: 8px; padding: 12px 16px; background: {{dbg}}">{{diff}}</p>
+<button type="button" data-on-click="shut" style="font: inherit; font-weight: 600; color: #21162A; background: #B9C75A; border: 0; border-radius: 8px; height: 48px; padding: 0 24px; cursor: pointer; width: 100%; margin-top: auto">{{shutT}}</button></section></div>
+<section style="background: #FFFFFF; border-radius: 16px; padding: 24px; box-sizing: border-box; min-width: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-bottom: 8px"><h2 style="margin: 0; font-size: 20px; font-weight: 600">دفعات اليوم</h2><div role="group" aria-label="مصدر الحجز" style="display: flex; flex-wrap: wrap; gap: 8px"><button data-for="flt" data-as="f" type="button" aria-pressed="{{f.on}}" data-on-click="f.pick" style="font: inherit; height: 48px; padding: 0 16px; border: 0; border-radius: 8px; cursor: pointer; background: {{f.bg}}; color: {{f.fg}}">{{f.n}}</button></div></div>
+<div role="region" aria-label="جدول دفعات اليوم" tabindex="0" style="overflow-x: auto"><table class="t" style="width: 100%; min-width: 720px"><thead><tr><th scope="col" style="width: 20%">المريض</th><th scope="col" style="width: 22%">عن</th><th scope="col" style="width: 18%">الطبيب</th><th scope="col" style="width: 14%">مصدر الحجز</th><th scope="col" style="width: 12%">الدفع</th><th scope="col" style="width: 14%">المبلغ (د.ع)</th></tr></thead><tbody><tr data-for="tx" data-as="x"><th scope="row" style="font-weight: 600">{{x.p}}</th><td>{{x.w}}</td><td>{{x.d}}</td><td>{{x.s}}</td><td>{{x.m}}</td><td>{{x.a}}</td></tr></tbody><tfoot><tr><th scope="row">المجموع</th><td><br></td><td><br></td><td><br></td><td><br></td><td>{{sum}}</td></tr></tfoot></table></div></section>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px">
+<section style="flex: 7 1 480px; background: #FFFFFF; border-radius: 16px; padding: 24px; box-sizing: border-box; min-width: 0"><h2 style="margin: 0 0 8px; font-size: 20px; font-weight: 600">ديون المرضى</h2><div role="region" aria-label="جدول ديون المرضى" tabindex="0" style="overflow-x: auto"><table class="t" style="width: 100%; min-width: 480px"><thead><tr><th scope="col" style="width: 28%">المريض</th><th scope="col" style="width: 24%">المتبقي (د.ع)</th><th scope="col" style="width: 24%">القسط القادم</th><th scope="col" style="width: 24%">الحالة</th></tr></thead><tbody><tr><th scope="row" style="font-weight: 600">حيدر صالح</th><td>300,000</td><td>18 كانون الأول</td><td><strong style="font-weight: 600; color: #8C2F3A">متأخر 12 يومًا</strong></td></tr>
+<tr><th scope="row" style="font-weight: 600">رقية حسن</th><td>150,000</td><td>25 كانون الأول</td><td><strong style="font-weight: 600; color: #8C2F3A">متأخر 5 أيام</strong></td></tr>
+<tr><th scope="row" style="font-weight: 600">مصطفى كريم</th><td>950,000</td><td>30 كانون الثاني</td><td>في وقته</td></tr>
+<tr><th scope="row" style="font-weight: 600">سارة محمد</th><td>2,000,000</td><td>30 كانون الثاني</td><td>في وقته</td></tr>
+</tbody><tfoot><tr><th scope="row">المجموع</th><td>3,400,000</td><td><br></td><td><br></td></tr></tfoot></table></div></section>
+<section style="flex: 5 1 340px; background: #FFFFFF; border-radius: 16px; padding: 24px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-size: 20px; font-weight: 600">حصة الطبيب الثاني اليوم</h2>
+<div style="display: flex; justify-content: space-between; gap: 16px"><span>دخل مرضاه</span><span dir="ltr">250,000</span></div><div style="display: flex; justify-content: space-between; gap: 16px"><span>كلفة المختبر</span><span dir="ltr">− 60,000</span></div>
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 16px">نسبته من الباقي<select value="{{share}}" data-on-input="setShare" style="font: inherit; color: #21162A; background: #FFFFFF; border: 1px solid #7F7487; border-radius: 8px; height: 48px; padding: 0 16px; width: 100%; box-sizing: border-box; width: 112px"><option value="30">30%</option><option value="40">40%</option><option value="50">50%</option></select></label>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid #BFC4A8; padding-top: 12px"><strong style="font-weight: 600">حصته</strong><span aria-live="polite" style="font-family: 'El Messiri', serif; font-weight: 600; font-size: 32px; line-height: 1.3">{{due}}</span></div></section></div>
+<section style="background: #FFFFFF; border-radius: 16px; padding: 24px; box-sizing: border-box; min-width: 0"><h2 style="margin: 0 0 8px; font-size: 20px; font-weight: 600">طلبات المختبر</h2><div role="region" aria-label="جدول طلبات المختبر" tabindex="0" style="overflow-x: auto"><table class="t" style="width: 100%; min-width: 640px"><thead><tr><th scope="col" style="width: 22%">المريض</th><th scope="col" style="width: 26%">القطعة</th><th scope="col" style="width: 18%">المختبر</th><th scope="col" style="width: 18%">موعد التسليم</th><th scope="col" style="width: 16%">الكلفة (د.ع)</th></tr></thead><tbody><tr><th scope="row" style="font-weight: 600">علي جاسم</th><td>تاج زركون، سن 26</td><td>[المختبر]</td><td>وصل اليوم</td><td>60,000</td></tr>
+<tr><th scope="row" style="font-weight: 600">سارة محمد</th><td>6 قشور خزفية</td><td>[المختبر]</td><td>9 كانون الثاني</td><td>480,000</td></tr>
+<tr><th scope="row" style="font-weight: 600">فاطمة رضا</th><td>جسر من 3 وحدات</td><td>[المختبر]</td><td>12 كانون الثاني</td><td>210,000</td></tr>
+</tbody><tfoot><tr><th scope="row">المجموع</th><td><br></td><td><br></td><td><br></td><td>750,000</td></tr></tfoot></table></div></section>
+</main>
+</div>
+</template>
+<script src="assets/runtime.js"></script>
+<script>
+class Page extends Screen {
+  constructor() { super(); this.state = { bar: 5, f: 0, share: 40, cash: '605000', shut: false }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o), fmt = (n) => n.toLocaleString('en-US');
+    const B = [['الخميس 24', 780], ['السبت 26', 920], ['الأحد 27', 640], ['الاثنين 28', 1120], ['الثلاثاء 29', 860], ['اليوم', 1050]];
+    const X = [['زهراء علي', 'علاج عصب', 0, 'الموقع', 'نقدًا', 150000], ['مصطفى كريم', 'قسط زرعة', 0, 'العيادة', 'نقدًا', 250000], ['نور حيدر', 'تنظيف', 1, 'واتساب', 'محفظة', 50000], ['علي جاسم', 'تاج زركون', 1, 'العيادة', 'نقدًا', 200000], ['سارة محمد', 'دفعة أولى، قشور', 0, 'الموقع', 'بطاقة', 400000]];
+    const F = ['الكل', 'الموقع', 'العيادة', 'واتساب'], rows = X.filter((x) => !s.f || x[3] === F[s.f]);
+    const due = 190000 * s.share / 100, c = String(s.cash).replace(/\D/g, ''), d = +c - 610000;
+    return {
+      net: fmt(1050000 - 90000 - 60000 - due), due: fmt(due), share: String(s.share), setShare: (e) => set({ share: +e.target.value }),
+      read: B[s.bar][0] + ': ' + fmt(B[s.bar][1] * 1000) + ' د.ع. مجموع الستة أيام 5,370,000.',
+      bars: B.map((b, i) => ({ d: b[0], v: i === 3 || i === 5 || i === s.bar ? fmt(b[1] * 1000) : '', h: b[1] / 1120 * 248 + 'px', c: i === s.bar ? '#2A1A2E' : '#9A86A0', label: b[0] + '، ' + fmt(b[1] * 1000) + ' دينار', show: () => set({ bar: i }) })),
+      cash: s.cash, setCash: (e) => set({ cash: e.target.value, shut: false }),
+      diff: !c ? 'عدّ النقد واكتبه هنا.' : d === 0 ? 'الصندوق مطابق.' : (d < 0 ? 'ناقص ' : 'زائد ') + fmt(Math.abs(d)) + ' د.ع. راجع الوصولات قبل الإغلاق.', dbg: !c ? '#F1F2EA' : d === 0 ? '#D9E0B0' : '#F6DEE0',
+      shut: () => c && set({ shut: true }), shutT: s.shut ? 'أُغلق الصندوق' : 'أغلق الصندوق',
+      flt: F.map((n, i) => ({ n, on: i === s.f, bg: i === s.f ? '#2A1A2E' : '#F1F2EA', fg: i === s.f ? '#F1F2EA' : '#21162A', pick: () => set({ f: i }) })),
+      tx: rows.map((x) => ({ p: x[0], w: x[1], d: x[2] ? 'الطبيب الثاني' : 'الطبيب الأول', s: x[3], m: x[4], a: fmt(x[5]) })), sum: fmt(rows.reduce((a, x) => a + x[5], 0))
+    };
+  }
+}
+Page.start();
+</script>
+</body>
+</html>

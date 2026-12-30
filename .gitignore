@@ -1,0 +1,7 @@
+.DS_Store
+.env
+node_modules/
+__pycache__/
+.venv/
+design/3d/*.npz
+design/3d/*.png

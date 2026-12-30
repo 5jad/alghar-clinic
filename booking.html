@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>احجز موعدًا | عيادة الغار</title>
+<link rel="icon" href="assets/molar.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript>هذه الصفحة تحتاج JavaScript.</noscript>
+<template id="view">
+<div dir="rtl" style="font-family: 'Readex Pro', Tahoma, sans-serif; color: #21162A; line-height: 1.6; font-size: 18px; background: #F1F2EA; min-height: 100vh; display: flex; flex-wrap: wrap">
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px 24px 64px"><div style="max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px"><a href="index.html" style="font-family: 'El Messiri', serif; font-weight: 600; font-size: 32px; line-height: 48px; font-weight: 600; text-decoration: none">الغار</a>
+<ol aria-label="خطوات الحجز" style="margin: 0; padding: 0; list-style: none; display: flex; gap: 8px"><li data-for="steps" data-as="s" aria-current="{{s.cur}}" style="font-size: 16px; line-height: 32px; padding: 0 12px; border-radius: 8px; background: {{s.bg}}; color: {{s.fg}}">{{s.n}}</li></ol></header>
+
+<section data-if="s1" style="display: flex; flex-direction: column; gap: 24px"><h1 style="margin: 0; font-family: 'El Messiri', serif; font-weight: 600; font-size: 40px; line-height: 1.3">ما سبب الزيارة؟</h1>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px"><button data-for="services" data-as="v" type="button" aria-pressed="{{v.on}}" data-on-click="v.pick" style="font: inherit; color: #21162A; text-align: start; border: 0; cursor: pointer; border-radius: 16px; min-height: 112px; padding: 16px 24px; display: flex; align-items: center; gap: 24px; background: #FFFFFF; box-shadow: {{v.ring}}"><img src="{{v.img}}" alt="" style="width: 56px; height: 80px; object-fit: contain; flex: none"><span style="display: flex; flex-direction: column"><strong style="font-weight: 600">{{v.name}}</strong><span style="font-size: 16px; color: #5F5465">{{v.note}}</span></span></button></div></section>
+
+<section data-if="s2" style="display: flex; flex-direction: column; gap: 24px"><h1 style="margin: 0; font-family: 'El Messiri', serif; font-weight: 600; font-size: 40px; line-height: 1.3">متى يناسبك؟</h1>
+<div role="group" aria-label="الطبيب" style="display: flex; flex-wrap: wrap; gap: 8px"><button data-for="docs" data-as="d" type="button" aria-pressed="{{d.on}}" data-on-click="d.pick" style="font: inherit; font-size: 16px; height: 48px; padding: 0 20px; border: 0; border-radius: 8px; cursor: pointer; background: {{d.bg}}; color: {{d.fg}}">{{d.name}}</button></div>
+<div role="group" aria-label="اليوم" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 8px"><button data-for="days" data-as="d" type="button" disabled="{{d.off}}" aria-pressed="{{d.on}}" data-on-click="d.pick" style="font: inherit; font-size: 16px; line-height: 24px; height: 96px; border: 0; border-radius: 8px; cursor: pointer; background: {{d.bg}}; color: {{d.fg}}">{{d.w}}<br><span style="font-family: 'El Messiri', serif; font-weight: 600; font-size: 24px; line-height: 32px">{{d.n}}</span><br><span style="font-size: 14px">{{d.left}}</span></button></div>
+<div role="group" aria-label="الوقت" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px"><button data-for="slots" data-as="t" type="button" disabled="{{t.off}}" aria-pressed="{{t.on}}" aria-label="{{t.label}}" data-on-click="t.pick" style="font: inherit; height: 56px; border: 0; border-radius: 8px; cursor: pointer; background: {{t.bg}}; color: {{t.fg}}; text-decoration: {{t.deco}}">{{t.t}}</button></div>
+<p style="margin: 0; font-size: 16px; color: #5F5465">الوقت المشطوب محجوز من الموقع أو العيادة، أو فات. كل الأوقات مساءً.</p></section>
+
+<section data-if="s3" style="display: flex; flex-direction: column; gap: 24px"><h1 style="margin: 0; font-family: 'El Messiri', serif; font-weight: 600; font-size: 40px; line-height: 1.3">لمن الموعد؟</h1>
+<p style="margin: 0; background: #E7E9C4; border-radius: 8px; padding: 12px 16px; font-size: 16px">حجزنا لك هذا الوقت مؤقتًا 10 دقائق حتى تكمل بياناتك.</p>
+<label style="display: flex; flex-direction: column; gap: 8px">الاسم الثلاثي<input value="{{name}}" data-on-input="setName" autocomplete="name" aria-invalid="{{nameBad}}" style="font: inherit; color: #21162A; background: #FFFFFF; border: 1px solid #7F7487; border-radius: 8px; height: 48px; padding: 0 16px; width: 100%; box-sizing: border-box; height: 56px"></label>
+<p data-if="nameBad" role="alert" style="margin: -16px 0 0; font-size: 16px; color: #8C2F3A">اكتب اسمك حتى يعرفك موظف الاستقبال.</p>
+<label style="display: flex; flex-direction: column; gap: 8px">رقم الهاتف<input value="{{phone}}" data-on-input="setPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xx xxx xxxx" dir="ltr" aria-invalid="{{phoneBad}}" style="font: inherit; color: #21162A; background: #FFFFFF; border: 1px solid #7F7487; border-radius: 8px; height: 48px; padding: 0 16px; width: 100%; box-sizing: border-box; height: 56px; text-align: right"></label>
+<p data-if="phoneBad" role="alert" style="margin: -16px 0 0; font-size: 16px; color: #8C2F3A">الرقم يبدأ بـ 07 ويتكون من 11 رقمًا.</p>
+<label style="display: flex; flex-direction: column; gap: 8px">حساسية أو مرض أو دواء (اختياري)<textarea rows="3" style="font: inherit; color: #21162A; background: #FFFFFF; border: 1px solid #7F7487; border-radius: 8px; height: 48px; padding: 0 16px; width: 100%; box-sizing: border-box; height: 96px; padding: 12px 16px; resize: vertical"></textarea></label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px"><input type="checkbox" checked="{{wa}}" data-on-input="setWa" style="width: 24px; height: 24px; margin: 0; accent-color: #2A1A2E">ذكّروني على واتساب قبل الموعد بيوم</label></section>
+
+<section data-if="s4" role="status" style="display: flex; flex-direction: column; gap: 24px; align-items: flex-start"><h1 style="margin: 0; font-family: 'El Messiri', serif; font-weight: 600; font-size: 64px; line-height: 1.3">وصلنا طلبك</h1>
+<p style="margin: 0; font-size: 20px; max-width: 560px">الوقت محجوز باسمك. يراجع الاستقبال الطلب ويرسل لك التأكيد على {{phone}}.</p>
+<p style="margin: 0">رقم الحجز <strong style="font-family: 'El Messiri', serif; font-weight: 600; font-size: 32px" dir="ltr">A-1048</strong></p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px"><button type="button" data-on-click="edit" style="font: inherit; font-weight: 500; color: #2A1A2E; background: #E3E5D6; border: 0; border-radius: 8px; height: 48px; padding: 0 24px; cursor: pointer; height: 56px">غيّر الوقت</button><a href="index.html" style="line-height: 56px; padding: 0 16px">الرجوع إلى الموقع</a></div></section>
+
+<div data-if="nav" style="display: flex; justify-content: space-between; gap: 16px"><button type="button" data-on-click="next" disabled="{{stop}}" style="font: inherit; font-weight: 600; color: #21162A; background: #B9C75A; border: 0; border-radius: 8px; height: 48px; padding: 0 24px; cursor: pointer; height: 56px; min-width: 200px; background: {{nextBg}}">{{nextT}}</button><button data-if="canBack" type="button" data-on-click="back" style="font: inherit; font-weight: 500; color: #2A1A2E; background: #E3E5D6; border: 0; border-radius: 8px; height: 48px; padding: 0 24px; cursor: pointer; height: 56px">رجوع</button></div>
+</div></main>
+<aside aria-label="ملخص الموعد" style="flex: 1 1 360px; box-sizing: border-box; background: #2A1A2E; color: #F1F2EA; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<h2 style="margin: 0; font-family: 'El Messiri', serif; font-weight: 600; font-size: 32px; line-height: 48px">موعدك</h2>
+<img src="{{pic}}" alt="" style="height: 320px; width: 100%; object-fit: contain">
+<dl aria-live="polite" style="margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 16px 24px"><dt style="color: #C7C98B">الزيارة</dt><dd style="margin: 0">{{sumS}}</dd><dt style="color: #C7C98B">الطبيب</dt><dd style="margin: 0">{{sumD}}</dd><dt style="color: #C7C98B">الوقت</dt><dd style="margin: 0">{{sumT}}</dd><dt style="color: #C7C98B">المدة</dt><dd style="margin: 0">{{sumM}}</dd></dl>
+</aside>
+</div>
+</template>
+<script src="assets/runtime.js"></script>
+<script>
+class Page extends Screen {
+  constructor() { super(); this.state = { step: 1, sv: 0, doc: 0, day: 1, slot: null, name: '', phone: '', wa: true, tried: false }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const M = 'assets/molar.webp', C = 'assets/cut.webp', I = 'assets/implant.webp', V = 'assets/veneer.webp', O = 'assets/ortho.webp', W = 'assets/white.webp';
+    const S = [['فحص وتنظيف', 'للزيارة الأولى أو الدورية', M, 30], ['ألم أو تورّم', 'نحاول تقريب الموعد', C, 30], ['علاج عصب', 'إذا أوصى به طبيب', C, 60], ['زراعة سن', 'استشارة وصورة أشعة', I, 60], ['قشور خزفية', 'استشارة وتجربة شكل', V, 60], ['تقويم', 'استشارة وصور', O, 30], ['تبييض', 'فحص ثم جلسة', W, 60], ['متابعة علاج', 'عندي خطة في العيادة', M, 30]];
+    const D = ['أقرب طبيب', '[الطبيب الأول]', '[الطبيب الثاني]'];
+    const Y = [['الأربعاء', '30', [0,1,2,3,6,8]], ['الخميس', '31', [2,3,6]], ['الجمعة', '1', null], ['السبت', '2', [0,1,4,7]], ['الأحد', '3', [5]], ['الاثنين', '4', [1,2,8]], ['الثلاثاء', '5', []]];
+    const T = ['4:00', '4:30', '5:00', '5:30', '6:00', '6:30', '7:00', '7:30', '8:00', '8:30'];
+    const sel = ['#2A1A2E', '#F1F2EA'], idle = ['#FFFFFF', '#21162A'], off = ['#E3E5D6', '#64596B'];
+    const taken = Y[s.day][2] || [], busy = (i) => taken.includes((i + (s.doc === 2 ? 9 : 0)) % 10);
+    const nameBad = s.tried && s.name.trim().length < 3, okP = /^07\d{9}$/.test(s.phone.replace(/\D/g, '')), phoneBad = s.tried && !okP;
+    const stop = s.step === 2 && s.slot === null;
+    return {
+      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, nav: s.step < 4, canBack: s.step > 1,
+      steps: ['الزيارة', 'الوقت', 'بياناتك', 'تم'].map((n, i) => ({ n, cur: i + 1 === s.step ? 'step' : 'false', bg: i + 1 === s.step ? '#2A1A2E' : 'transparent', fg: i + 1 === s.step ? '#F1F2EA' : '#5F5465' })),
+      services: S.map((v, i) => ({ name: v[0], note: v[1], img: v[2], on: i === s.sv, ring: i === s.sv ? 'inset 0 0 0 3px #2A1A2E' : 'none', pick: () => set({ sv: i }) })),
+      docs: D.map((n, i) => ({ name: n, on: i === s.doc, bg: i === s.doc ? sel[0] : idle[0], fg: i === s.doc ? sel[1] : idle[1], pick: () => set({ doc: i, slot: null }) })),
+      days: Y.map((d, i) => { const c = !d[2] ? off : i === s.day ? sel : idle; return { w: d[0], n: d[1], off: !d[2], left: d[2] ? (10 - d[2].length) + ' متاحة' : 'عطلة', on: i === s.day, bg: c[0], fg: c[1], pick: () => set({ day: i, slot: null }) }; }),
+      slots: T.map((t, i) => { const b = busy(i), c = b ? off : i === s.slot ? sel : idle; return { t, off: b, label: t + ' مساءً' + (b ? '، محجوز' : ''), on: i === s.slot, bg: c[0], fg: c[1], deco: b ? 'line-through' : 'none', pick: () => set({ slot: i }) }; }),
+      name: s.name, phone: s.phone, wa: s.wa, nameBad, phoneBad,
+      setName: (e) => set({ name: e.target.value }), setPhone: (e) => set({ phone: e.target.value }), setWa: (e) => set({ wa: e.target.checked }),
+      stop, nextBg: stop ? '#E3E5D6' : '#B9C75A', nextT: s.step === 3 ? 'أرسل طلب الحجز' : stop ? 'اختر وقتًا' : 'التالي',
+      next: () => { if (s.step === 3 && (s.name.trim().length < 3 || !okP)) return set({ tried: true }); set({ step: s.step + 1 }); },
+      back: () => set({ step: s.step - 1 }), edit: () => set({ step: 2, slot: null }),
+      pic: S[s.sv][2], sumS: S[s.sv][0], sumD: D[s.doc], sumM: S[s.sv][3] + ' دقيقة',
+      sumT: s.slot === null ? 'لم تختر بعد' : Y[s.day][0] + ' ' + Y[s.day][1] + '، ' + T[s.slot] + ' م'
+    };
+  }
+}
+Page.start();
+</script>
+</body>
+</html>

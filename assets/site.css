@@ -1,0 +1,8 @@
+body{margin:0;background:#F1F2EA}
+a{color:#2A1A2E}a:hover{color:#1C1020}
+:focus-visible{outline:3px solid #7C8B2E;outline-offset:3px;border-radius:8px}
+.spin{background:url(spin.webp) 0 0/600% 600% no-repeat}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+input[type=range]{accent-color:#C7C98B}
+@media(max-width:760px){.nav{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap!important;white-space:nowrap}}
